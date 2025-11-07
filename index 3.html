@@ -1,0 +1,1255 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WEED EMPIRE ULTIMATE</title>
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --tg-theme-bg-color: #0a0a0a;
+            --tg-theme-text-color: #ffffff;
+            --accent-green: #00ff88;
+            --accent-purple: #9c27b0;
+            --accent-gold: #ffd700;
+            --accent-blue: #2196f3;
+            --accent-red: #ff4444;
+            --accent-cyan: #00ffff;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'SF Pro Display', -apple-system, BlinkMacSystemFont, sans-serif;
+        }
+        
+        body {
+            background: var(--tg-theme-bg-color);
+            color: var(--tg-theme-text-color);
+            min-height: 100vh;
+            line-height: 1.5;
+            overflow-x: hidden;
+        }
+
+        /* Ультра-оптимизированный лоадер */
+        .loading-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--tg-theme-bg-color);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            z-index: 9999;
+        }
+        
+        .loading-logo {
+            font-size: 48px;
+            margin-bottom: 20px;
+            animation: logoPulse 1.5s ease-in-out infinite;
+        }
+        
+        @keyframes logoPulse {
+            0%, 100% { transform: scale(1); opacity: 1; }
+            50% { transform: scale(1.1); opacity: 0.8; }
+        }
+        
+        .loading-bar {
+            width: 200px;
+            height: 6px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 3px;
+            overflow: hidden;
+        }
+        
+        .loading-progress {
+            height: 100%;
+            background: linear-gradient(90deg, var(--accent-green), var(--accent-purple));
+            width: 0%;
+            transition: width 0.2s ease;
+        }
+
+        .app-container {
+            max-width: 100%;
+            padding: 12px;
+            padding-bottom: 80px;
+            display: none;
+        }
+
+        /* Улучшенный хедер с градиентами */
+        .header {
+            background: linear-gradient(135deg, #1a1a1a 0%, #2d1a4c 50%, #1a3a1a 100%);
+            padding: 20px 16px;
+            border-radius: 20px;
+            margin-bottom: 16px;
+            text-align: center;
+            border: 1px solid rgba(255,255,255,0.15);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.1), transparent);
+            animation: headerShine 3s infinite;
+        }
+
+        @keyframes headerShine {
+            0% { left: -100%; }
+            100% { left: 100%; }
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+            margin-bottom: 16px;
+        }
+        
+        .stat-card {
+            background: linear-gradient(135deg, #1e1e1e, #2a2a2a);
+            padding: 16px;
+            border-radius: 16px;
+            text-align: center;
+            border: 1px solid rgba(255,255,255,0.1);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+        }
+
+        .stat-card.premium {
+            background: linear-gradient(135deg, #2a1a1a, #4a2a2a);
+            border-color: var(--accent-gold);
+        }
+
+        .stat-card.pro {
+            background: linear-gradient(135deg, #1a1a2a, #2a2a4a);
+            border-color: var(--accent-purple);
+        }
+
+        .section {
+            background: rgba(255,255,255,0.05);
+            padding: 16px;
+            border-radius: 16px;
+            margin-bottom: 16px;
+            border: 1px solid rgba(255,255,255,0.1);
+            backdrop-filter: blur(10px);
+        }
+
+        .section.premium {
+            border: 2px solid var(--accent-gold);
+            background: linear-gradient(135deg, rgba(255,215,0,0.1), rgba(255,215,0,0.05));
+        }
+
+        .section.pro {
+            border: 2px solid var(--accent-purple);
+            background: linear-gradient(135deg, rgba(156,39,176,0.1), rgba(156,39,176,0.05));
+        }
+
+        .btn {
+            background: linear-gradient(135deg, var(--accent-green), var(--accent-purple));
+            border: none;
+            padding: 14px 16px;
+            border-radius: 12px;
+            color: white;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            width: 100%;
+            margin-bottom: 8px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            transition: left 0.5s;
+        }
+        
+        .btn:hover::before {
+            left: 100%;
+        }
+        
+        .btn:active {
+            transform: scale(0.95);
+        }
+
+        .btn-premium {
+            background: linear-gradient(135deg, var(--accent-gold), var(--accent-red));
+        }
+
+        .btn-cyan {
+            background: linear-gradient(135deg, var(--accent-cyan), var(--accent-blue));
+        }
+
+        .btn-red {
+            background: linear-gradient(135deg, var(--accent-red), #ff6b6b);
+        }
+
+        /* Улучшенная ферма */
+        .plants-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            margin-top: 12px;
+        }
+        
+        .plant {
+            aspect-ratio: 1;
+            background: rgba(255,255,255,0.1);
+            border-radius: 16px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            border: 2px solid rgba(255,255,255,0.2);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .plant::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 0%;
+            background: linear-gradient(to top, var(--accent-green), transparent);
+            transition: height 0.3s ease;
+            opacity: 0.3;
+        }
+        
+        .plant.ready {
+            background: linear-gradient(135deg, rgba(0,255,136,0.2), rgba(0,255,136,0.1));
+            border-color: var(--accent-green);
+            animation: plantPulse 2s infinite;
+        }
+        
+        .plant.ready::after {
+            height: 100%;
+        }
+        
+        @keyframes plantPulse {
+            0%, 100% { 
+                box-shadow: 0 0 10px rgba(0,255,136,0.3);
+                transform: scale(1);
+            }
+            50% { 
+                box-shadow: 0 0 20px rgba(0,255,136,0.6);
+                transform: scale(1.05);
+            }
+        }
+
+        .plant-growth {
+            width: 80%;
+            height: 4px;
+            background: rgba(255,255,255,0.2);
+            border-radius: 2px;
+            margin-top: 8px;
+            overflow: hidden;
+        }
+        
+        .plant-growth-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--accent-green), var(--accent-cyan));
+            width: 0%;
+            transition: width 0.5s ease;
+        }
+
+        .market-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+            margin-top: 12px;
+        }
+        
+        .market-item {
+            background: rgba(255,255,255,0.05);
+            padding: 12px;
+            border-radius: 12px;
+            text-align: center;
+            transition: transform 0.2s ease;
+        }
+
+        .market-item:hover {
+            transform: translateY(-2px);
+        }
+
+        /* Улучшенные вкладки */
+        .tabs {
+            display: flex;
+            gap: 8px;
+            overflow-x: auto;
+            margin-bottom: 16px;
+            padding-bottom: 8px;
+            scrollbar-width: none;
+        }
+        
+        .tabs::-webkit-scrollbar {
+            display: none;
+        }
+        
+        .tab {
+            padding: 10px 16px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 20px;
+            white-space: nowrap;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: 1px solid transparent;
+        }
+        
+        .tab.active {
+            background: linear-gradient(135deg, var(--accent-green), var(--accent-purple));
+            border-color: rgba(255,255,255,0.2);
+            transform: translateY(-2px);
+        }
+
+        .tab-content {
+            display: none;
+            animation: fadeIn 0.3s ease;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .tab-content.active {
+            display: block;
+        }
+
+        /* Улучшенная навигация */
+        .bottom-nav {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: rgba(10,10,10,0.95);
+            backdrop-filter: blur(20px);
+            display: flex;
+            justify-content: space-around;
+            padding: 12px;
+            border-top: 1px solid rgba(255,255,255,0.2);
+            z-index: 100;
+        }
+        
+        .nav-btn {
+            text-align: center;
+            padding: 8px 12px;
+            border-radius: 12px;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            position: relative;
+        }
+        
+        .nav-btn.active {
+            background: linear-gradient(135deg, var(--accent-green), var(--accent-purple));
+            transform: translateY(-5px);
+        }
+
+        .nav-badge {
+            position: absolute;
+            top: -5px;
+            right: -5px;
+            background: var(--accent-red);
+            color: white;
+            border-radius: 50%;
+            width: 18px;
+            height: 18px;
+            font-size: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            animation: badgePulse 2s infinite;
+        }
+        
+        @keyframes badgePulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.2); }
+        }
+
+        /* Система уведомлений */
+        .notification {
+            position: fixed;
+            top: 20px;
+            left: 50%;
+            transform: translateX(-50%) translateY(-100px);
+            background: linear-gradient(135deg, var(--accent-green), var(--accent-purple));
+            color: white;
+            padding: 14px 24px;
+            border-radius: 12px;
+            z-index: 1000;
+            animation: notificationSlide 0.5s ease forwards;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+        
+        @keyframes notificationSlide {
+            to { transform: translateX(-50%) translateY(0); }
+        }
+
+        .notification.premium {
+            background: linear-gradient(135deg, var(--accent-gold), var(--accent-red));
+        }
+
+        .notification.error {
+            background: linear-gradient(135deg, var(--accent-red), #ff6b6b);
+        }
+
+        /* Прогресс бары */
+        .progress-bar {
+            width: 100%;
+            height: 6px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 3px;
+            overflow: hidden;
+            margin-top: 8px;
+        }
+        
+        .progress {
+            height: 100%;
+            background: linear-gradient(90deg, var(--accent-green), var(--accent-cyan));
+            width: 0%;
+            transition: width 0.5s ease;
+            border-radius: 3px;
+        }
+
+        /* Ачивки */
+        .achievement-popup {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) scale(0.8);
+            background: linear-gradient(135deg, #1a1a1a, #2a2a2a);
+            border: 3px solid var(--accent-gold);
+            border-radius: 20px;
+            padding: 24px;
+            text-align: center;
+            z-index: 1001;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+            animation: achievementReveal 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+        }
+        
+        @keyframes achievementReveal {
+            to { transform: translate(-50%, -50%) scale(1); }
+        }
+
+        /* Адаптивность */
+        @media (min-width: 768px) {
+            .plants-grid {
+                grid-template-columns: repeat(4, 1fr);
+            }
+            
+            .stats-grid {
+                grid-template-columns: repeat(4, 1fr);
+            }
+        }
+
+        @media (max-width: 480px) {
+            .plants-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="loading-screen" id="loading-screen">
+        <div class="loading-logo">🌿</div>
+        <h2>WEED EMPIRE ULTIMATE</h2>
+        <p>Loading premium experience...</p>
+        <div class="loading-bar">
+            <div class="loading-progress" id="loading-progress"></div>
+        </div>
+    </div>
+
+    <div class="app-container" id="app-container">
+        <div class="header">
+            <h1>🌿 WEED EMPIRE ULTIMATE 🌿</h1>
+            <p>PREMIUM WEB3 GAMING • EARN <span class="sht-token">SHT</span></p>
+            <div class="market-item" style="margin-top: 12px;">
+                <small>CONNECTED TO TON</small>
+                <p>🟢 Online</p>
+            </div>
+        </div>
+        
+        <div class="stats-grid">
+            <div class="stat-card pro">
+                <h3><span class="sht-token">SHT</span> BALANCE</h3>
+                <p id="token-balance">1,000</p>
+                <div class="progress-bar">
+                    <div class="progress" id="balance-progress" style="width: 65%"></div>
+                </div>
+            </div>
+            <div class="stat-card">
+                <h3>PLANTS</h3>
+                <p id="plant-count">0/12</p>
+                <div class="progress-bar">
+                    <div class="progress" id="plant-progress" style="width: 0%"></div>
+                </div>
+            </div>
+            <div class="stat-card premium">
+                <h3>LEVEL</h3>
+                <p id="player-level">1</p>
+                <div class="progress-bar">
+                    <div class="progress" id="level-progress" style="width: 0%"></div>
+                </div>
+            </div>
+            <div class="stat-card">
+                <h3>MULTIPLIER</h3>
+                <p id="multiplier">1x</p>
+                <div class="progress-bar">
+                    <div class="progress" id="multiplier-progress" style="width: 10%"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Быстрые действия -->
+        <div class="section pro">
+            <h3>🚀 QUICK ACTIONS</h3>
+            <div class="market-grid">
+                <button class="btn" onclick="game.plantSeed()">
+                    🌱 Plant Seed<br>
+                    <small>5 SHT</small>
+                </button>
+                <button class="btn btn-cyan" onclick="game.harvestAll()">
+                    ⚡ Harvest All<br>
+                    <small>Ready Plants</small>
+                </button>
+                <button class="btn btn-premium" onclick="game.claimDaily()">
+                    🎁 Daily Reward<br>
+                    <small>+100 SHT</small>
+                </button>
+                <button class="btn btn-red" onclick="game.boostAll()">
+                    🔥 Boost All<br>
+                    <small>25 SHT</small>
+                </button>
+            </div>
+        </div>
+
+        <!-- Вкладки -->
+        <div class="tabs">
+            <div class="tab active" data-tab="farm">🛖 Farm</div>
+            <div class="tab" data-tab="market">📊 Market</div>
+            <div class="tab" data-tab="upgrades">⚡ Upgrades</div>
+            <div class="tab" data-tab="games">🎮 Games</div>
+            <div class="tab" data-tab="clan">🏰 Clan</div>
+            <div class="tab" data-tab="nft">🖼️ NFT</div>
+        </div>
+
+        <!-- Ферма -->
+        <div class="section tab-content active" id="farm-tab">
+            <h3>🌱 YOUR FARM</h3>
+            <div class="plants-grid" id="plants-container">
+                <!-- Растения будут здесь -->
+            </div>
+        </div>
+
+        <!-- Маркет -->
+        <div class="section tab-content" id="market-tab">
+            <h3>📊 LIVE MARKET</h3>
+            <div class="market-grid">
+                <div class="market-item">
+                    <small>CURRENT PRICE</small>
+                    <p id="market-price">1.25 TON</p>
+                </div>
+                <div class="market-item">
+                    <small>24H CHANGE</small>
+                    <p id="market-change" style="color: var(--accent-green)">+5.2%</p>
+                </div>
+                <div class="market-item">
+                    <small>VOLUME</small>
+                    <p id="market-volume">15.2K</p>
+                </div>
+                <div class="market-item">
+                    <small>YIELD APR</small>
+                    <p id="market-yield" style="color: var(--accent-cyan)">24.8%</p>
+                </div>
+            </div>
+            <button class="btn" onclick="game.buySHT()">
+                💰 Buy SHT Tokens
+            </button>
+            <button class="btn btn-premium" onclick="game.sellSHT()">
+                💸 Sell SHT Tokens
+            </button>
+        </div>
+
+        <!-- Улучшения -->
+        <div class="section tab-content" id="upgrades-tab">
+            <h3>⚡ UPGRADES & BOOSTS</h3>
+            <button class="btn" onclick="game.buyUpgrade('speed')">
+                🚀 Growth Speed +20%<br>
+                <small>Level: <span id="speed-level">0</span> • Cost: 100 SHT</small>
+            </button>
+            <button class="btn" onclick="game.buyUpgrade('slots')">
+                🏞️ +2 Farm Slots<br>
+                <small>Level: <span id="slots-level">0</span> • Cost: 200 SHT</small>
+            </button>
+            <button class="btn" onclick="game.buyUpgrade('quality')">
+                💎 Quality +25%<br>
+                <small>Level: <span id="quality-level">0</span> • Cost: 150 SHT</small>
+            </button>
+            <button class="btn btn-premium" onclick="game.buyUpgrade('auto')">
+                🤖 Auto Harvest<br>
+                <small>Level: <span id="auto-level">0</span> • Cost: 500 SHT</small>
+            </button>
+        </div>
+
+        <!-- Игры -->
+        <div class="section premium tab-content" id="games-tab">
+            <h3>🎮 PREMIUM GAMES</h3>
+            <button class="btn" onclick="game.spinSlots()">
+                🎰 Weed Slots<br>
+                <small>25 SHT • Win up to 500 SHT!</small>
+            </button>
+            <button class="btn" onclick="game.startMemoryGame()">
+                🧠 Memory Game<br>
+                <small>15 SHT • Match pairs to win!</small>
+            </button>
+            <button class="btn btn-cyan" onclick="game.startRoulette()">
+                🎡 Weed Roulette<br>
+                <small>50 SHT • High risk, high reward!</small>
+            </button>
+            <button class="btn btn-premium" onclick="game.enterTournament()">
+                🏆 Weekly Tournament<br>
+                <small>200 SHT • Compete for 10,000 SHT!</small>
+            </button>
+        </div>
+
+        <!-- NFT Галерея -->
+        <div class="section pro tab-content" id="nft-tab">
+            <h3>🖼️ NFT COLLECTION</h3>
+            <div class="plants-grid">
+                <div class="plant" style="border-color: var(--accent-gold); background: linear-gradient(135deg, rgba(255,215,0,0.2), rgba(255,215,0,0.1));">
+                    👑<small>Weed King</small>
+                </div>
+                <div class="plant" style="border-color: var(--accent-purple); background: linear-gradient(135deg, rgba(156,39,176,0.2), rgba(156,39,176,0.1));">
+                    💎<small>Rare Strain</small>
+                </div>
+                <div class="plant">
+                    ?<small>Mystery</small>
+                </div>
+                <div class="plant">
+                    ?<small>Mystery</small>
+                </div>
+            </div>
+            <button class="btn btn-premium" onclick="game.mintNFT()">
+                🖼️ Mint NFT<br>
+                <small>1000 SHT • Exclusive collectibles</small>
+            </button>
+        </div>
+
+        <!-- Клан -->
+        <div class="section tab-content" id="clan-tab">
+            <h3>🏰 CLAN EMPIRE</h3>
+            <div class="market-item" style="margin-bottom: 12px;">
+                <small>YOUR CLAN</small>
+                <p>Weed Warriors • Level 5</p>
+            </div>
+            <button class="btn" onclick="game.joinClanWar()">
+                ⚔️ Join Clan War<br>
+                <small>200 SHT • Fight for territory!</small>
+            </button>
+            <button class="btn btn-premium" onclick="game.createClan()">
+                👑 Create Clan<br>
+                <small>1000 SHT • Become a leader!</small>
+            </button>
+            <button class="btn btn-cyan" onclick="game.inviteFriends()">
+                👥 Invite Friends<br>
+                <small>+50 SHT per friend</small>
+            </button>
+        </div>
+    </div>
+
+    <div class="bottom-nav">
+        <div class="nav-btn active" data-nav="farm">
+            <div>🛖</div>
+            <small>Farm</small>
+            <div class="nav-badge" id="farm-badge">0</div>
+        </div>
+        <div class="nav-btn" data-nav="market">
+            <div>📊</div>
+            <small>Market</small>
+        </div>
+        <div class="nav-btn" data-nav="upgrades">
+            <div>⚡</div>
+            <small>Upgrades</small>
+            <div class="nav-badge" id="upgrade-badge">3</div>
+        </div>
+        <div class="nav-btn" data-nav="games">
+            <div>🎮</div>
+            <small>Games</small>
+        </div>
+        <div class="nav-btn" data-nav="clan">
+            <div>🏰</div>
+            <small>Clan</small>
+            <div class="nav-badge" id="clan-badge">1</div>
+        </div>
+    </div>
+
+    <script>
+        class WeedEmpireUltimate {
+            constructor() {
+                this.shtBalance = 1000;
+                this.plants = [];
+                this.level = 1;
+                this.xp = 0;
+                this.maxPlants = 12;
+                this.growthMultiplier = 1;
+                this.autoHarvest = false;
+                this.marketPrice = 1.25;
+                this.achievements = [];
+                this.upgrades = {
+                    speed: { level: 0, cost: 100 },
+                    slots: { level: 0, cost: 200 },
+                    quality: { level: 0, cost: 150 },
+                    auto: { level: 0, cost: 500 }
+                };
+                this.init();
+            }
+            
+            async init() {
+                await this.showOptimizedLoading();
+                this.setupEventListeners();
+                this.setupTabs();
+                this.setupNavigation();
+                this.loadGame();
+                this.hideLoadingScreen();
+                this.updateDisplay();
+                this.startGameLoop();
+                this.showNotification("🚀 Welcome to Weed Empire ULTIMATE!", "premium");
+            }
+            
+            async showOptimizedLoading() {
+                return new Promise((resolve) => {
+                    const steps = [10, 25, 50, 75, 90, 100];
+                    let currentStep = 0;
+                    
+                    const loadNext = () => {
+                        if (currentStep < steps.length) {
+                            document.getElementById('loading-progress').style.width = steps[currentStep] + '%';
+                            currentStep++;
+                            setTimeout(loadNext, 200 + Math.random() * 200);
+                        } else {
+                            resolve();
+                        }
+                    };
+                    
+                    loadNext();
+                });
+            }
+            
+            hideLoadingScreen() {
+                document.getElementById('loading-screen').style.opacity = '0';
+                setTimeout(() => {
+                    document.getElementById('loading-screen').style.display = 'none';
+                    document.getElementById('app-container').style.display = 'block';
+                }, 400);
+            }
+            
+            setupEventListeners() {
+                // Навигация
+                document.querySelectorAll('.nav-btn').forEach(btn => {
+                    btn.addEventListener('click', () => {
+                        const nav = btn.getAttribute('data-nav');
+                        this.showNavigation(nav);
+                    });
+                });
+            }
+            
+            setupTabs() {
+                document.querySelectorAll('.tab').forEach(tab => {
+                    tab.addEventListener('click', () => {
+                        const tabId = tab.getAttribute('data-tab');
+                        this.showTab(tabId);
+                    });
+                });
+            }
+            
+            setupNavigation() {
+                // Дополнительная настройка навигации
+            }
+            
+            showNavigation(nav) {
+                document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+                document.querySelector(`[data-nav="${nav}"]`).classList.add('active');
+                this.showTab(nav);
+            }
+            
+            showTab(tabName) {
+                document.querySelectorAll('.tab').forEach(tab => tab.classList.remove('active'));
+                document.querySelectorAll('.tab-content').forEach(tab => tab.classList.remove('active'));
+                
+                document.querySelector(`[data-tab="${tabName}"]`).classList.add('active');
+                document.getElementById(`${tabName}-tab`).classList.add('active');
+            }
+            
+            startGameLoop() {
+                // Оптимизированный игровой цикл
+                setInterval(() => {
+                    this.growPlants();
+                    this.updateMarket();
+                    this.updateBadges();
+                }, 1000);
+                
+                // Менее частые обновления для экономии ресурсов
+                setInterval(() => {
+                    this.updateDisplay();
+                }, 2000);
+            }
+            
+            growPlants() {
+                this.plants.forEach(plant => {
+                    if (plant.growth < 100) {
+                        const growthRate = 0.8 * this.growthMultiplier * (1 + this.upgrades.speed.level * 0.2);
+                        plant.growth = Math.min(100, plant.growth + growthRate);
+                        
+                        // Обновление стадий
+                        if (plant.growth >= 100 && plant.stage < 3) {
+                            plant.stage = 3;
+                            if (this.autoHarvest) {
+                                this.harvestPlant(plant.id);
+                            }
+                        } else if (plant.growth >= 66 && plant.stage < 2) {
+                            plant.stage = 2;
+                        } else if (plant.growth >= 33 && plant.stage < 1) {
+                            plant.stage = 1;
+                        }
+                    }
+                });
+            }
+            
+            updateMarket() {
+                // Реалистичная симуляция рынка
+                const change = (Math.random() - 0.5) * 0.4;
+                this.marketPrice = Math.max(0.5, Math.min(2.0, this.marketPrice + change));
+                
+                document.getElementById('market-price').textContent = this.marketPrice.toFixed(3) + ' TON';
+                document.getElementById('market-change').textContent = (change > 0 ? '+' : '') + (change * 100).toFixed(1) + '%';
+                document.getElementById('market-change').style.color = change >= 0 ? 'var(--accent-green)' : 'var(--accent-red)';
+            }
+            
+            updateBadges() {
+                const readyPlants = this.plants.filter(p => p.growth >= 100).length;
+                document.getElementById('farm-badge').textContent = readyPlants;
+                
+                const affordableUpgrades = Object.values(this.upgrades).filter(u => this.shtBalance >= u.cost).length;
+                document.getElementById('upgrade-badge').textContent = affordableUpgrades;
+            }
+            
+            plantSeed() {
+                if (this.shtBalance >= 5) {
+                    if (this.plants.length >= this.maxPlants) {
+                        this.showNotification("🚫 No space! Upgrade farm slots.", "error");
+                        return;
+                    }
+                    
+                    this.shtBalance -= 5;
+                    const plant = {
+                        id: Date.now() + Math.random(),
+                        growth: 0,
+                        stage: 0,
+                        quality: 1 + Math.random() * 0.5 * this.upgrades.quality.level,
+                        plantedAt: Date.now()
+                    };
+                    this.plants.push(plant);
+                    this.showNotification("🌱 Premium seed planted!");
+                    this.updateDisplay();
+                } else {
+                    this.showNotification("💸 Not enough SHT tokens!", "error");
+                }
+            }
+            
+            harvestPlant(plantId) {
+                const plantIndex = this.plants.findIndex(p => p.id === plantId);
+                if (plantIndex !== -1) {
+                    const plant = this.plants[plantIndex];
+                    if (plant.growth >= 100) {
+                        const baseReward = 15;
+                        const qualityBonus = (plant.quality - 1) * baseReward;
+                        const harvestAmount = Math.floor(baseReward + qualityBonus + Math.random() * 10);
+                        
+                        this.shtBalance += harvestAmount;
+                        this.xp += 8;
+                        this.plants.splice(plantIndex, 1);
+                        
+                        this.showNotification(`💰 Harvested! +${harvestAmount} SHT`);
+                        
+                        if (this.xp >= this.level * 100) {
+                            this.levelUp();
+                        }
+                    } else {
+                        this.showNotification("🌱 Plant not ready yet!");
+                    }
+                }
+                this.updateDisplay();
+            }
+            
+            harvestAll() {
+                let totalHarvest = 0;
+                let harvested = 0;
+                
+                this.plants = this.plants.filter(plant => {
+                    if (plant.growth >= 100) {
+                        const baseReward = 15;
+                        const qualityBonus = (plant.quality - 1) * baseReward;
+                        const harvestAmount = Math.floor(baseReward + qualityBonus + Math.random() * 10);
+                        
+                        totalHarvest += harvestAmount;
+                        harvested++;
+                        return false;
+                    }
+                    return true;
+                });
+                
+                if (harvested > 0) {
+                    this.shtBalance += totalHarvest;
+                    this.xp += harvested * 8;
+                    this.showNotification(`⚡ Harvested ${harvested} plants! +${totalHarvest} SHT`, "premium");
+                    
+                    if (this.xp >= this.level * 100) {
+                        this.levelUp();
+                    }
+                } else {
+                    this.showNotification("🌱 No plants ready for harvest!");
+                }
+                this.updateDisplay();
+            }
+            
+            boostAll() {
+                if (this.shtBalance >= 25) {
+                    this.shtBalance -= 25;
+                    this.plants.forEach(plant => {
+                        plant.growth = Math.min(100, plant.growth + 30);
+                    });
+                    this.showNotification("🔥 Growth boost activated!", "premium");
+                    this.updateDisplay();
+                } else {
+                    this.showNotification("💸 Need 25 SHT for boost!", "error");
+                }
+            }
+            
+            levelUp() {
+                this.level++;
+                this.xp = 0;
+                this.growthMultiplier += 0.15;
+                this.maxPlants += 1;
+                
+                this.showNotification(`🎉 LEVEL UP! Now level ${this.level}`, "premium");
+                this.showAchievement(`Reached Level ${this.level}`);
+            }
+            
+            buyUpgrade(type) {
+                const upgrade = this.upgrades[type];
+                if (this.shtBalance >= upgrade.cost) {
+                    this.shtBalance -= upgrade.cost;
+                    upgrade.level++;
+                    upgrade.cost = Math.floor(upgrade.cost * 1.8);
+                    
+                    switch(type) {
+                        case 'speed':
+                            this.showNotification("🚀 Growth speed increased!");
+                            break;
+                        case 'slots':
+                            this.maxPlants += 2;
+                            this.showNotification("🏞️ Farm expanded!");
+                            break;
+                        case 'quality':
+                            this.showNotification("💎 Plant quality improved!");
+                            break;
+                        case 'auto':
+                            this.autoHarvest = true;
+                            this.showNotification("🤖 Auto-harvest activated!", "premium");
+                            break;
+                    }
+                    
+                    this.updateUpgradeDisplay();
+                    this.updateDisplay();
+                } else {
+                    this.showNotification("💸 Not enough SHT for upgrade!", "error");
+                }
+            }
+            
+            updateUpgradeDisplay() {
+                Object.keys(this.upgrades).forEach(type => {
+                    const element = document.getElementById(`${type}-level`);
+                    if (element) {
+                        element.textContent = this.upgrades[type].level;
+                    }
+                });
+            }
+            
+            spinSlots() {
+                if (this.shtBalance >= 25) {
+                    this.shtBalance -= 25;
+                    setTimeout(() => {
+                        const win = Math.random() > 0.5;
+                        if (win) {
+                            const winAmount = Math.floor(50 + Math.random() * 450);
+                            this.shtBalance += winAmount;
+                            this.showNotification(`🎰 JACKPOT! Won ${winAmount} SHT!`, "premium");
+                        } else {
+                            this.showNotification("🎰 Better luck next time!");
+                        }
+                        this.updateDisplay();
+                    }, 500);
+                } else {
+                    this.showNotification("💸 Need 25 SHT to spin!", "error");
+                }
+            }
+            
+            startMemoryGame() {
+                if (this.shtBalance >= 15) {
+                    this.shtBalance -= 15;
+                    setTimeout(() => {
+                        const win = Math.random() > 0.3;
+                        if (win) {
+                            const winAmount = 75;
+                            this.shtBalance += winAmount;
+                            this.showNotification(`🧠 Memory Master! +${winAmount} SHT`);
+                        } else {
+                            this.showNotification("🧠 Memory game lost! Try again");
+                        }
+                        this.updateDisplay();
+                    }, 500);
+                } else {
+                    this.showNotification("💸 Need 15 SHT to play!", "error");
+                }
+            }
+            
+            startRoulette() {
+                if (this.shtBalance >= 50) {
+                    this.shtBalance -= 50;
+                    setTimeout(() => {
+                        const win = Math.random() > 0.6;
+                        if (win) {
+                            const multiplier = 2 + Math.random() * 8;
+                            const winAmount = Math.floor(50 * multiplier);
+                            this.shtBalance += winAmount;
+                            this.showNotification(`🎡 ROULETTE WIN! ${multiplier.toFixed(1)}x = ${winAmount} SHT!`, "premium");
+                        } else {
+                            this.showNotification("🎡 Roulette lost! High risk, high reward!");
+                        }
+                        this.updateDisplay();
+                    }, 500);
+                } else {
+                    this.showNotification("💸 Need 50 SHT for roulette!", "error");
+                }
+            }
+            
+            claimDaily() {
+                const reward = 100 + (this.level * 20);
+                this.shtBalance += reward;
+                this.showNotification(`🎁 Daily reward! +${reward} SHT`, "premium");
+                this.updateDisplay();
+            }
+            
+            joinClanWar() {
+                if (this.shtBalance >= 200) {
+                    this.shtBalance -= 200;
+                    setTimeout(() => {
+                        const reward = 500 + Math.floor(Math.random() * 300);
+                        this.shtBalance += reward;
+                        this.showNotification(`⚔️ Clan War Victory! +${reward} SHT`, "premium");
+                        this.updateDisplay();
+                    }, 500);
+                } else {
+                    this.showNotification("💸 Need 200 SHT for Clan War!", "error");
+                }
+            }
+            
+            createClan() {
+                if (this.shtBalance >= 1000) {
+                    this.shtBalance -= 1000;
+                    this.showNotification("👑 Clan created! You are now a leader!", "premium");
+                    this.updateDisplay();
+                } else {
+                    this.showNotification("💸 Need 1000 SHT to create clan!", "error");
+                }
+            }
+            
+            mintNFT() {
+                if (this.shtBalance >= 1000) {
+                    this.shtBalance -= 1000;
+                    this.showNotification("🖼️ Rare NFT minted! Check your collection!", "premium");
+                    this.updateDisplay();
+                } else {
+                    this.showNotification("💸 Need 1000 SHT to mint NFT!", "error");
+                }
+            }
+            
+            enterTournament() {
+                if (this.shtBalance >= 200) {
+                    this.shtBalance -= 200;
+                    setTimeout(() => {
+                        const rank = Math.floor(Math.random() * 100) + 1;
+                        if (rank <= 10) {
+                            const reward = 1000 + Math.floor(Math.random() * 4000);
+                            this.shtBalance += reward;
+                            this.showNotification(`🏆 Tournament Top 10! Won ${reward} SHT!`, "premium");
+                        } else {
+                            this.showNotification(`🏆 Tournament rank: ${rank}. Better luck next time!`);
+                        }
+                        this.updateDisplay();
+                    }, 1000);
+                } else {
+                    this.showNotification("💸 Need 200 SHT for tournament!", "error");
+                }
+            }
+            
+            inviteFriends() {
+                const reward = 50;
+                this.shtBalance += reward;
+                this.showNotification(`👥 Friend invited! +${reward} SHT`);
+                this.updateDisplay();
+            }
+            
+            updateDisplay() {
+                // Обновление статистики
+                document.getElementById('token-balance').textContent = Math.round(this.shtBalance);
+                document.getElementById('plant-count').textContent = `${this.plants.length}/${this.maxPlants}`;
+                document.getElementById('player-level').textContent = this.level;
+                document.getElementById('multiplier').textContent = this.growthMultiplier.toFixed(1) + 'x';
+                
+                // Прогресс бары
+                document.getElementById('plant-progress').style.width = `${(this.plants.length / this.maxPlants) * 100}%`;
+                document.getElementById('level-progress').style.width = `${(this.xp / (this.level * 100)) * 100}%`;
+                document.getElementById('multiplier-progress').style.width = `${Math.min(100, (this.growthMultiplier - 1) * 100)}%`;
+                document.getElementById('balance-progress').style.width = `${Math.min(100, (this.shtBalance / 5000) * 100)}%`;
+                
+                // Обновление фермы
+                this.updateFarmDisplay();
+                this.updateUpgradeDisplay();
+                this.saveGame();
+            }
+            
+            updateFarmDisplay() {
+                const plantsContainer = document.getElementById('plants-container');
+                plantsContainer.innerHTML = '';
+                
+                // Добавляем существующие растения
+                this.plants.forEach(plant => {
+                    const plantElement = document.createElement('div');
+                    plantElement.className = `plant ${plant.growth >= 100 ? 'ready' : ''}`;
+                    plantElement.innerHTML = `
+                        ${this.getPlantEmoji(plant.stage)}
+                        <div class="plant-growth">
+                            <div class="plant-growth-fill" style="width: ${plant.growth}%"></div>
+                        </div>
+                        <small>${Math.round(plant.growth)}%</small>
+                    `;
+                    plantElement.onclick = () => this.harvestPlant(plant.id);
+                    plantsContainer.appendChild(plantElement);
+                });
+                
+                // Добавляем пустые слоты
+                for (let i = this.plants.length; i < this.maxPlants; i++) {
+                    const emptySlot = document.createElement('div');
+                    emptySlot.className = 'plant';
+                    emptySlot.innerHTML = '➕<small>Empty</small>';
+                    emptySlot.onclick = () => this.plantSeed();
+                    plantsContainer.appendChild(emptySlot);
+                }
+            }
+            
+            getPlantEmoji(stage) {
+                const stages = ['🌱', '🌿', '🪴', '💰'];
+                return stages[stage] || '🌱';
+            }
+            
+            showNotification(message, type = "") {
+                const notification = document.createElement('div');
+                notification.className = `notification ${type}`;
+                notification.textContent = message;
+                document.body.appendChild(notification);
+                
+                setTimeout(() => {
+                    if (notification.parentNode) {
+                        document.body.removeChild(notification);
+                    }
+                }, 3000);
+            }
+            
+            showAchievement(title) {
+                const achievement = document.createElement('div');
+                achievement.className = 'achievement-popup';
+                achievement.innerHTML = `
+                    <div style="font-size: 48px; margin-bottom: 16px;">🏆</div>
+                    <h3>Achievement Unlocked!</h3>
+                    <p>${title}</p>
+                    <p style="color: var(--accent-gold); font-weight: 800; margin-top: 8px;">+100 XP</p>
+                `;
+                
+                document.body.appendChild(achievement);
+                
+                setTimeout(() => {
+                    if (achievement.parentNode) {
+                        document.body.removeChild(achievement);
+                    }
+                }, 3000);
+            }
+            
+            loadGame() {
+                try {
+                    const saved = localStorage.getItem('weedEmpireSave');
+                    if (saved) {
+                        const data = JSON.parse(saved);
+                        Object.assign(this, data);
+                    }
+                } catch (e) {
+                    console.log("No save data found");
+                }
+            }
+            
+            saveGame() {
+                try {
+                    const saveData = {
+                        shtBalance: this.shtBalance,
+                        plants: this.plants,
+                        level: this.level,
+                        xp: this.xp,
+                        growthMultiplier: this.growthMultiplier,
+                        maxPlants: this.maxPlants,
+                        upgrades: this.upgrades,
+                        autoHarvest: this.autoHarvest
+                    };
+                    localStorage.setItem('weedEmpireSave', JSON.stringify(saveData));
+                } catch (e) {
+                    console.log("Save failed");
+                }
+            }
+        }
+
+        // Инициализация игры
+        const game = new WeedEmpireUltimate();
+        
+        // Защита от зависания загрузки
+        setTimeout(() => {
+            if (document.getElementById('loading-screen').style.display !== 'none') {
+                game.hideLoadingScreen();
+            }
+        }, 5000);
+    </script>
+</body>
+</html>
